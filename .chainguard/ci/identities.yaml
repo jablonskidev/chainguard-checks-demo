@@ -1,0 +1,26 @@
+version: 1
+trust:
+  groups:
+    owner:
+      github:
+        user: {jablonskidev: 36643503}
+  subrings:
+    trusted:
+      authors: [owner]
+  github_token: 1.trusted
+identities:
+  pypi-pull:
+    ring: 1.trusted
+    description: Download-only access to Chainguard's Python libraries.
+    checks:
+      - ci.checks.test
+    audiences:
+      - chainguard-checks-demo-pypi-pull
+    chainguard:
+      libraries.cgr.dev:
+        identity: 1611d0e1996f0b141a4fec1bb5cf96d74750d782/956fccd65836d43c
+        exchange_audience: chainguard-checks-demo-pypi-pull
+        scopes: [1611d0e1996f0b141a4fec1bb5cf96d74750d782]
+    allow:
+      - run: presubmit
+        target_ref: refs/heads/main
